@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Publisher Index</title>
+</head>
+<body>
+{% if latest_posts %}
+    <ul>
+        {% for post in latest_posts %}
+        <li><a href="{{ post.id }}/">{{ post.title }}</a></li>
+        {% endfor %}
+    </ul>
+{% else %}
+<p>No posts available</p>
+{% endif %}
+</body>
+</html>

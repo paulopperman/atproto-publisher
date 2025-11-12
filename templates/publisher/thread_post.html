@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page.title }}</title>
+</head>
+<body>
+<h1>{{ page.title }}</h1>
+<h2>{{ author.display_name }}</h2>
+
+<ul>
+    {% for post in thread %}
+        {% if post.record.facets %}
+            <li>{{ post.record.text }}
+                <ul>
+                    {% for facet in post.record.facets %}
+                        <li>{{ facet.features }}</li>
+                    {% endfor %}
+                </ul></li>
+        {% else %}
+            <li>{{ post.record.text }}</li>
+        {% endif %}
+    {% endfor %}
+</ul>
+</body>
+</html>
