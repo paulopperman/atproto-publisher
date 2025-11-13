@@ -23,7 +23,7 @@ def index(request):
 def view_page(request, post_id):
 	page = get_object_or_404(PagePost, pk=post_id)
 	client = Client(PUBLIC_API)
-	thread_response = client.app.bsky.feed.get_post_thread(params={"uri":page.post_thread_aturi})
+	thread_response = client.app.bsky.feed.get_post_thread(params={"uri":page.post_thread_aturi,"depth":1000}) # force depth until find a better way
 	thread_list = []
 	root_post = thread_response.thread.post
 	poster = root_post.author

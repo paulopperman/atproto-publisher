@@ -9,7 +9,8 @@ aturi_validator = URLValidator(schemes=['at'])
 # Create your models here.
 class PagePost(models.Model):
 	title = models.CharField(max_length=200)
-	post_thread_aturi = models.URLField(validators=[aturi_validator])
+	#post_thread_aturi = models.URLField(validators=[aturi_validator]) #TODO validator doesn't work on valit aturi
+	post_thread_aturi = models.TextField()
 	#TODO consider caching an atproto post_thread object in the database
 	#TODO add an exception handler in __init__ to catch http urls and convert to aturis
 
